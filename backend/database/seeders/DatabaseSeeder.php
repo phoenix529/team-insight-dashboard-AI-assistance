@@ -1,0 +1,29 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        $this->call([
+            TeamSeeder::class,
+            UserSeeder::class,
+            CourseSeeder::class,
+            SkillSeeder::class,
+            AgentSeeder::class,
+            EnrollmentSeeder::class,
+            LearningActivitySeeder::class,
+            SkillAssessmentSeeder::class,
+            AgentTaskSeeder::class,
+        ]);
+    }
+}

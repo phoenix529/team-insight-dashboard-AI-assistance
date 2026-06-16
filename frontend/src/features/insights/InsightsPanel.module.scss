@@ -1,0 +1,137 @@
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.empty {
+  padding: 14px 4px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.badgeRuleBased {
+  background: rgba(156, 109, 255, 0.2);
+  color: #b894ff;
+  border: 1px solid rgba(156, 109, 255, 0.35);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+.badgeNew {
+  background: rgba(79, 142, 247, 0.2);
+  color: #7ab4ff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: background 0.15s, border-color 0.15s;
+  background: var(--surface-2);
+}
+
+.row:hover {
+  border-color: var(--border-2);
+  background: var(--surface-3);
+}
+
+.severityDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.high {
+  background: var(--bad);
+  box-shadow: 0 0 6px rgba(245, 96, 96, 0.5);
+}
+
+.medium {
+  background: var(--warn);
+  box-shadow: 0 0 6px rgba(245, 166, 35, 0.4);
+}
+
+.low {
+  background: var(--good);
+  box-shadow: 0 0 6px rgba(34, 211, 160, 0.4);
+}
+
+.content {
+  flex: 1;
+}
+
+.text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.action {
+  font-size: 11px;
+  color: var(--accent);
+  margin-top: 3px;
+}
+
+.digButton {
+  background: var(--surface-3);
+  border: 1px solid var(--border-2);
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.digButton:hover {
+  background: rgba(79, 142, 247, 0.2);
+  color: var(--accent);
+  border-color: rgba(79, 142, 247, 0.5);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #b894ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

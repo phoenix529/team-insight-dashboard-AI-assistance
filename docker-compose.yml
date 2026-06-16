@@ -1,0 +1,58 @@
+# One-command stack: PostgreSQL + Laravel API + React/Vite frontend.
+#
+#   docker compose up --build
+#
+# Then open http://localhost:5173 and sign in with manager@example.com / password.
+# Set LLM_API_KEY in your shell (or a root .env) to enable the chat assistant.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: insights_dashboard
+      POSTGRES_USER: insights_user
+      POSTGRES_PASSWORD: admin123
+    ports:
+      # Host 5433 to avoid clashing with a local Postgres on 5432.
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U insights_user -d insights_dashboard"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: insights_dashboard
+      DB_USERNAME: insights_user
+      DB_PASSWORD: admin123
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      # Vite proxies /api to the backend container.
+      VITE_API_PROXY_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

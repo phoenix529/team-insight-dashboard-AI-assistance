@@ -1,0 +1,11 @@
+vendor
+node_modules
+.env
+.env.backup
+.env.production
+storage/logs/*
+database/database.sqlite
+.git
+.idea
+.vscode
+tests/coverage

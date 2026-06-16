@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+/backend/vendor/
+
+# Environment & secrets — never commit real credentials
+.env
+.env.local
+.env.*.local
+*.local.json
+
+# Build output
+/frontend/dist/
+/backend/public/build/
+/backend/public/hot
+
+# Editor / tooling artifacts
+*.tmp.*
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/
+
+# Laravel runtime
+/backend/storage/*.key
+/backend/storage/logs/*.log
+
+# db/database.sql stays tracked: the README restore step depends on it.
+# Regenerate it after schema changes.
